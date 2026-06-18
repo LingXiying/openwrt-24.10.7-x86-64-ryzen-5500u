@@ -1,0 +1,26 @@
+#!/bin/sh /etc/rc.common
+
+START=15
+STOP=95
+
+apply_performance() {
+  for policy in /sys/devices/system/cpu/cpufreq/policy*; do
+    [ -d "$policy" ] || continue
+    echo performance > "$policy/scaling_governor"
+    if [ -w "$policy/energy_performance_preference" ]; then
+      echo performance > "$policy/energy_performance_preference"
+    fi
+  done
+}
+
+start() {
+  apply_performance
+}
+
+reload() {
+  apply_performance
+}
+
+stop() {
+  return 0
+}

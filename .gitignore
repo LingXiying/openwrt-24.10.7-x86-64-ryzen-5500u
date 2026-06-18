@@ -1,0 +1,25 @@
+# Firmware images belong in GitHub Releases, not Git history.
+*.img
+*.img.gz
+*.vmdk
+*.iso
+
+# Secrets and local credentials.
+*.key
+*.pem
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+authorized_keys
+.env
+.env.*
+
+# Local logs, caches, and editor files.
+*.log
+*.tmp
+*.swp
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
