@@ -63,6 +63,7 @@ No user subscription, proxy nodes, or account data are included.
 - Physical UEFI boot and NVMe installation.
 - Offline ext4 expansion to approximately 234.6 GiB from Ubuntu Live.
 - Sustained `amd-pstate-epp` performance policy test.
+- Integrated post-deployment validation of OpenClash fake-ip/TUN, loopback AdGuard Home DNS, dnsmasq forwarding, and sensor charts.
 
 ### Known Limitations
 
@@ -70,3 +71,5 @@ No user subscription, proxy nodes, or account data are included.
 - Intel i226-V physical port order can differ between boards and BIOS versions; validate it on site.
 - The BIOS/EC controls the fan; OpenWrt exposes no standard PWM/RPM nodes on this unit.
 - The repository's persistent CPU performance service is a post-install option and is not enabled in the release image by default.
+- OpenClash generates a runtime configuration that can differ from its source file. Inspect it after applying changes, but never publish it.
+- Public Internet and proxy tests are constrained by the upstream service, Wi-Fi, mirrors, and proxy exits and do not establish the Ryzen 5 5500U forwarding limit.

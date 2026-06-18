@@ -63,6 +63,7 @@ SHA256: fcd078f62853c356d2351d98d16392124a48e23817e1d0b4bd6332057ec88e32
 - 物理机 UEFI 启动和 NVMe 安装。
 - Ubuntu Live 离线扩展 ext4 到约 234.6 GiB。
 - `amd-pstate-epp` performance 策略持续负载测试。
+- 物理部署后的 OpenClash fake-ip/TUN、AdGuard Home 回环 DNS、dnsmasq 转发与传感器图表组合验证。
 
 ### 已知限制
 
@@ -70,3 +71,5 @@ SHA256: fcd078f62853c356d2351d98d16392124a48e23817e1d0b4bd6332057ec88e32
 - 不同主板/BIOS 的 Intel i226-V 物理网口顺序可能不同，必须现场验证。
 - 风扇由 BIOS/EC 控制，OpenWrt 下无标准 PWM/RPM 节点。
 - 仓库中的 CPU performance 持久化脚本是物理机安装后配置，不是本发布镜像的默认内容。
+- OpenClash 运行配置由插件生成，可能与源配置不同；应用后应检查运行文件，但不得公开提交该文件。
+- 公网和代理测速受上游宽带、Wi-Fi、镜像站与节点出口限制，不代表 5500U 的转发上限。

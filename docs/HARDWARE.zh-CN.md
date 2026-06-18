@@ -23,6 +23,8 @@ OpenWrt 中识别到：
 - `k10temp`：CPU `Tctl` 温度。
 - `nvme`：SSD Composite 温度。
 
+LuCI Statistics 应使用 collectd `sensors` 插件读取这些 hwmon 传感器。本机没有可用 thermal zone 时，`thermal` 插件会产生空图或损坏图标；此时应禁用 `thermal`，保留 `sensors`。
+
 未发现标准 Linux hwmon 风扇控制节点：
 
 ```text
@@ -31,6 +33,12 @@ pwm*:       absent
 ```
 
 这表明当前内核不能直接读取风扇 RPM，也不能通过标准 PWM 接口设速。实测表明风扇由主板 BIOS/EC 按温度和滞回曲线自动控制，而不是根据 CPU 负载百分比直接开关。
+
+## 网络链路验证
+
+测试机的上游链路协商为 1 GbE，全双工；LAN 链路协商为 2.5 GbE，全双工。不同主板和接线可能改变接口编号，应使用 `ethtool` 现场确认，不要仅凭 `eth0`/`eth1` 名称判断物理端口。
+
+公网测速受上游宽带、镜像站、Wi-Fi 和代理出口影响，不能单独证明 5500U 的转发上限。严格测试应在 WAN/LAN 两侧使用 `iperf3`，并分别测试纯转发、OpenClash `DIRECT` 和代理路径。
 
 ## 负载与温控观察
 

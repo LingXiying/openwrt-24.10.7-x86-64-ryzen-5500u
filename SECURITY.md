@@ -32,6 +32,13 @@ uci commit dropbear
 - 真实管理 IP、自定义 SSH 端口、MAC 和磁盘序列号。
 - 代理订阅、节点、证书、Cookie 和应用 API 凭据。
 - 包含真实账号名的绝对路径和原始日志。
+- `/etc/openclash/*.yaml`、`/etc/AdGuardHome.yaml`、查询日志、支持包和完整配置备份。
+
+提交前运行：
+
+```sh
+python3 scripts/audit-public-repo.py
+```
 
 ### 漏洞报告
 
@@ -54,6 +61,12 @@ Keep one authenticated session open while testing key login from a second termin
 ### Repository Redaction Rules
 
 Never commit private keys, tokens, passwords, device codes, real management addresses, custom SSH ports, MAC addresses, disk serials, proxy subscriptions, nodes, certificates, cookies, API credentials, user-specific absolute paths, or unredacted logs.
+
+This also includes `/etc/openclash/*.yaml`, `/etc/AdGuardHome.yaml`, query logs, support bundles, and complete configuration backups. Before committing, run:
+
+```sh
+python3 scripts/audit-public-repo.py
+```
 
 ### Reporting a Vulnerability
 

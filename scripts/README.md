@@ -7,6 +7,7 @@
 | `expand-rootfs-offline.sh` | Destructive, confirmation-gated offline root partition expansion from Ubuntu Live. |
 | `set-cpu-policy.sh` | Switch OpenWrt between `performance`, `balanced`, and `power` CPU policies. |
 | `cpufreq-performance.init` | Optional OpenWrt init service that persists the performance policy. |
+| `audit-public-repo.py` | Check bilingual document pairs, local Markdown links, and common sensitive-data patterns before publishing. |
 
 Run shell scripts as documented. Review every destructive command and identify the target disk before use.
 

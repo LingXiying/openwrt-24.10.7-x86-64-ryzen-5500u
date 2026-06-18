@@ -23,6 +23,8 @@ OpenWrt exposed:
 - `k10temp` for CPU `Tctl` temperature.
 - `nvme` for SSD composite temperature.
 
+LuCI Statistics should read these hwmon sensors through the collectd `sensors` plugin. When the unit exposes no usable thermal zone, the `thermal` plugin may produce empty charts or broken icons; disable `thermal` and keep `sensors` enabled.
+
 No standard Linux fan-control nodes were present:
 
 ```text
@@ -31,6 +33,12 @@ pwm*:       absent
 ```
 
 The current kernel therefore cannot read fan RPM or set PWM through standard hwmon interfaces. Testing shows that the motherboard BIOS/EC controls the fan from temperature and hysteresis, rather than switching it directly from CPU load percentage.
+
+## Network Link Validation
+
+The tested upstream link negotiated at 1 GbE full duplex, while the LAN link negotiated at 2.5 GbE full duplex. Interface numbering can vary with board revision and cabling. Verify it with `ethtool` instead of assuming a physical port from the `eth0` or `eth1` name.
+
+Public Internet tests are constrained by the upstream service, mirrors, Wi-Fi, and proxy exits and do not establish the Ryzen 5 5500U forwarding limit. A strict benchmark requires `iperf3` hosts on the WAN and LAN sides, with plain forwarding, OpenClash `DIRECT`, and proxy paths measured separately.
 
 ## Load and Thermal Observations
 

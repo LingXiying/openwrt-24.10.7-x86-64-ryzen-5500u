@@ -96,3 +96,25 @@ ss -lntp | grep dropbear
 ```
 
 请确认连接的是 LAN 侧 `<ROUTER_LAN_IP>:<SSH_PORT>`，并确认新公钥已追加到 `/etc/dropbear/authorized_keys`。删除旧公钥前，必须先在第二个终端验证新密钥可登录。
+
+## 温度图表显示空白或损坏图标
+
+先运行 `sensors` 并检查 `/sys/class/hwmon/`。如果 `k10temp` 和 `nvme` 有值，但 LuCI Statistics 的“温感”异常，应启用 collectd `sensors` 插件；在没有 thermal zone 时禁用 `thermal` 插件。
+
+## OpenClash 修改后运行配置没有变化
+
+`/etc/openclash/config/<CONFIG_NAME>.yaml` 是源配置，核心实际加载的是 OpenClash 生成的 `/etc/openclash/<CONFIG_NAME>.yaml`。保存后应应用或重启，再检查运行文件。不要把运行文件提交到仓库，其中可能包含认证和节点信息。
+
+## `stun` 是否应改为 `utun`
+
+不应修改。`fake-ip-filter` 中的 `stun` 匹配 WebRTC/NAT 穿透域名；`utun` 是 TUN 设备名，两者没有对应关系。
+
+## AdGuard Home 导致应用、图标或更新失效
+
+不要启用整个过滤器目录。先在查询日志中找到命中的列表和域名，禁用过于激进的列表，或添加精确白名单。不要因为一个 CDN 被误杀就放行整个父域。
+
+如日志反复出现 `upstream_type=bootstrap` 超时，替换不可达的 bootstrap 解析器。AdGuard Home 仅监听回环且请求由本机汇总时，速率限制可设为 `0`；直接服务 LAN 或不可信网络时应保留非零限制。
+
+## OpenClash 版本检查出现 SSL EOF
+
+启动时偶发的 `/tmp/openclash_last_version` 或 `/tmp/clash_last_version` 下载失败不代表核心停止。先确认服务和代理正常，再手工运行版本检测脚本。若手工运行成功，可视为临时网络错误；持续失败再检查系统时间、CA、DNS 和 GitHub/CDN 连通性。

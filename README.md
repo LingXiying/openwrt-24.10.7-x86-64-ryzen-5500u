@@ -31,6 +31,7 @@
 - `amd-pstate-epp` 在 `performance` governor/EPP 下通过持续负载测试。
 - 风扇由主板 BIOS/EC 根据温度控制；Linux 下未发现标准 `pwm*` 或 `fan*_input` 控制节点。
 - OpenClash、AdGuard Home、Docker/Dockerman、iStore 与监控组件已编入镜像，默认不强制启用主要应用服务。
+- 已在物理机上验证 OpenClash fake-ip/TUN、AdGuard Home 回环 DNS、dnsmasq 转发、过滤规则和传感器图表的组合部署；运行配置不包含在仓库中。
 
 ## 下载
 
@@ -53,6 +54,7 @@ EFI 压缩镜像的 SHA256：
 - [构建过程](docs/BUILD.zh-CN.md)
 - [写盘、安装与根分区扩展](docs/INSTALL.zh-CN.md)
 - [硬件、温控和 CPU 性能策略](docs/HARDWARE.zh-CN.md)
+- [OpenClash 与 AdGuard Home 部署运维](docs/DEPLOYMENT.zh-CN.md)
 - [故障排查](docs/TROUBLESHOOTING.zh-CN.md)
 - [发布说明](docs/RELEASE-NOTES.zh-CN.md)
 - [安全说明](SECURITY.md)

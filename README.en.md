@@ -31,6 +31,7 @@ This repository documents the build, installation, and validation of an OpenWrt 
 - Passed sustained load testing with `amd-pstate-epp`, the `performance` governor, and the `performance` EPP preference.
 - Fan control is handled by the motherboard BIOS/EC based on temperature. Linux exposed no standard `pwm*` or `fan*_input` control nodes.
 - OpenClash, AdGuard Home, Docker/Dockerman, iStore, and monitoring packages are included. Major application services are not forced on by default.
+- The physical deployment validated OpenClash fake-ip/TUN, loopback-only AdGuard Home DNS, dnsmasq forwarding, filtering, and sensor charts together. Runtime configuration is not included in this repository.
 
 ## Downloads
 
@@ -53,6 +54,7 @@ SHA256 of the compressed EFI image:
 - [Build process](docs/BUILD.en.md)
 - [Disk writing, installation, and root filesystem expansion](docs/INSTALL.en.md)
 - [Hardware, thermal behavior, and CPU policy](docs/HARDWARE.en.md)
+- [OpenClash and AdGuard Home deployment operations](docs/DEPLOYMENT.en.md)
 - [Troubleshooting](docs/TROUBLESHOOTING.en.md)
 - [Release notes](docs/RELEASE-NOTES.en.md)
 - [Security](SECURITY.md)

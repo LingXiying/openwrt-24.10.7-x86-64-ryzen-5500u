@@ -96,3 +96,25 @@ ss -lntp | grep dropbear
 ```
 
 Connect to the LAN-side `<ROUTER_LAN_IP>:<SSH_PORT>` and ensure the new public key is present in `/etc/dropbear/authorized_keys`. Test the new key from a second terminal before deleting an old key.
+
+## Temperature Charts Are Empty or Broken
+
+Run `sensors` and inspect `/sys/class/hwmon/`. If `k10temp` and `nvme` report values but LuCI Statistics charts are broken, enable the collectd `sensors` plugin. Disable `thermal` when no thermal zone exists.
+
+## OpenClash Changes Do Not Reach the Runtime File
+
+`/etc/openclash/config/<CONFIG_NAME>.yaml` is the maintained source. The core loads the generated `/etc/openclash/<CONFIG_NAME>.yaml`. Apply or restart OpenClash after saving and inspect the runtime file. Never commit the runtime file because it may contain authentication and node data.
+
+## Should `stun` Be Renamed to `utun`?
+
+No. `stun` under `fake-ip-filter` matches WebRTC/NAT traversal domains. `utun` is the TUN device name; the two values are unrelated.
+
+## AdGuard Home Breaks Applications, Icons, or Updates
+
+Do not enable the complete filter catalog. Use the query log to identify the matching list and domain, disable aggressive lists, or add a narrow allow rule. Do not allow an entire parent domain because one CDN hostname was blocked.
+
+Replace unreachable bootstrap resolvers when the log repeatedly reports `upstream_type=bootstrap` timeouts. A loopback-only AdGuard Home instance receiving locally aggregated requests can use a rate limit of `0`; retain a non-zero limit when serving LAN clients or untrusted networks directly.
+
+## OpenClash Version Check Reports an SSL EOF
+
+An occasional startup failure to download `/tmp/openclash_last_version` or `/tmp/clash_last_version` does not mean the core stopped. Confirm service and proxy health, then run the version scripts manually. A successful retry indicates a transient network error. Persistent failures require checking time, CA certificates, DNS, and GitHub/CDN reachability.

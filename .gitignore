@@ -16,6 +16,8 @@ authorized_keys
 .env.*
 
 # Local logs, caches, and editor files.
+__pycache__/
+*.py[cod]
 *.log
 *.tmp
 *.swp
