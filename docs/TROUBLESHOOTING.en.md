@@ -84,7 +84,7 @@ Some tools may print this while unpacking a combined image:
 decompression OK, trailing garbage ignored
 ```
 
-Treat it as acceptable only when the original `.img.gz` SHA256 exactly matches the release checksum. Redownload any file with a mismatched checksum.
+This release image intentionally retains 532 bytes of OpenWrt signature metadata after the GZip payload, so `gzip` and 7-Zip report data after the payload. Treat the warning as acceptable only when the original `.img.gz` SHA256 exactly matches the release checksum, and do not strip the trailing signature. Redownload any file with a mismatched checksum.
 
 ## SSH Connection Checks
 

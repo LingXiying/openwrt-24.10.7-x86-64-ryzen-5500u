@@ -84,7 +84,7 @@ GPT PMBR size mismatch
 decompression OK, trailing garbage ignored
 ```
 
-只有在原始 `.img.gz` 的 SHA256 与发布值完全一致时，才可将该警告视为可接受。校验不匹配时必须重新下载。
+本项目发布镜像在 GZip 数据后保留了 532 字节的 OpenWrt 签名元数据，因此 `gzip` 和 7-Zip 会报告 payload 末尾仍有数据。只有在原始 `.img.gz` 的 SHA256 与发布值完全一致时，才可将该警告视为可接受；不要裁剪尾部签名。校验不匹配时必须重新下载。
 
 ## SSH 连接排查
 
